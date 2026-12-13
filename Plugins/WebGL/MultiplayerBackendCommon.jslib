@@ -21,7 +21,8 @@ mergeInto(LibraryManager.library, {
     datagrams: [],
     datagramsEnabled: false,
     datagramQueueBytes: 16384,
-    cursor: 0,
+    serverCursor: 0,
+    localEmitSeq: 0,
     generation: 0,
     pollTimer: null,
     eventSource: null,
@@ -34,7 +35,7 @@ mergeInto(LibraryManager.library, {
       if (!sendFn) return;
       try {
         var jsonStr = typeof payload === 'string' ? payload : JSON.stringify(payload);
-        var env = JSON.stringify({ id: ++HsBrowserRtc.cursor, type: type, json: jsonStr });
+        var env = JSON.stringify({ id: ++HsBrowserRtc.localEmitSeq, type: type, json: jsonStr });
         sendFn(HsBrowserRtc.target, 'OnBrowserSignalingEvent', env);
       } catch (e) {}
     },
@@ -70,7 +71,7 @@ mergeInto(LibraryManager.library, {
         if (gen !== HsBrowserRtc.generation) return;
         HsBrowserRtc.guest = { id: auth.id, token: auth.token, name: auth.name };
         if (auth.ice && auth.ice.iceServers) HsBrowserRtc.ice = auth.ice;
-        HsBrowserRtc.cursor = auth.nextCursor || 0;
+        HsBrowserRtc.serverCursor = typeof auth.nextCursor === 'number' ? auth.nextCursor : 0;
         HsBrowserRtc.emit('guest', auth);
         HsBrowserRtc.startEvents(gen);
       } catch (e) {
@@ -85,9 +86,9 @@ mergeInto(LibraryManager.library, {
       async function pollLoop() {
         if (gen !== HsBrowserRtc.generation || !HsBrowserRtc.guest) return;
         try {
-          var poll = await HsBrowserRtc.request('/poll?cursor=' + HsBrowserRtc.cursor);
+          var poll = await HsBrowserRtc.request('/poll?cursor=' + HsBrowserRtc.serverCursor);
           if (gen !== HsBrowserRtc.generation) return;
-          if (typeof poll.nextCursor === 'number') HsBrowserRtc.cursor = poll.nextCursor;
+          if (typeof poll.nextCursor === 'number') HsBrowserRtc.serverCursor = poll.nextCursor;
           if (Array.isArray(poll.events)) {
             for (var i = 0; i < poll.events.length; i++) {
               HsBrowserRtc.handleServerEvent(poll.events[i]);
@@ -320,6 +321,7 @@ mergeInto(LibraryManager.library, {
       HsBrowserRtc.dropPeers();
       HsBrowserRtc.room = null;
       HsBrowserRtc.guest = null;
+      HsBrowserRtc.serverCursor = 0;
       HsBrowserRtc.datagramsEnabled = false;
     }
   },

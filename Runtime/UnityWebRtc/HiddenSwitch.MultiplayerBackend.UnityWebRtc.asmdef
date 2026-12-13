@@ -1,0 +1,39 @@
+{
+  "name": "HiddenSwitch.MultiplayerBackend.UnityWebRtc",
+  "rootNamespace": "HiddenSwitch.WebRtcTransport",
+  "references": [
+    "HiddenSwitch.MultiplayerBackend.Core",
+    "HiddenSwitch.MultiplayerBackend.WebRtc",
+    "Unity.WebRTC",
+    "Unity.Networking.Transport"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "HIDDENSWITCH_NETCODE",
+    "HIDDENSWITCH_TRANSPORT",
+    "HIDDENSWITCH_UNITY_WEBRTC"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode",
+      "expression": "1.0.0",
+      "define": "HIDDENSWITCH_NETCODE"
+    },
+    {
+      "name": "com.unity.transport",
+      "expression": "2.0.0",
+      "define": "HIDDENSWITCH_TRANSPORT"
+    },
+    {
+      "name": "com.unity.webrtc",
+      "expression": "3.0.0",
+      "define": "HIDDENSWITCH_UNITY_WEBRTC"
+    }
+  ],
+  "noEngineReferences": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "com.hiddenswitch.multiplayer-backend-common",
+  "version": "0.1.0",
+  "displayName": "Hidden Switch Multiplayer Backend Common",
+  "description": "Shared multiplayer room codes, clock sync, diagnostics, WebRTC/Netcode for Entities transport & signaling, and Colyseus room session primitives with conditional assembly compilation.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

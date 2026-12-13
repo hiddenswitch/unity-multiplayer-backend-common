@@ -1,0 +1,39 @@
+{
+  "name": "HiddenSwitch.MultiplayerBackend.WebRtc.Tests",
+  "rootNamespace": "HiddenSwitch.WebRtcTransport.Tests",
+  "references": [
+    "HiddenSwitch.MultiplayerBackend.Core",
+    "HiddenSwitch.MultiplayerBackend.WebRtc",
+    "Unity.Networking.Transport",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS",
+    "HIDDENSWITCH_NETCODE",
+    "HIDDENSWITCH_TRANSPORT"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode",
+      "expression": "1.0.0",
+      "define": "HIDDENSWITCH_NETCODE"
+    },
+    {
+      "name": "com.unity.transport",
+      "expression": "2.0.0",
+      "define": "HIDDENSWITCH_TRANSPORT"
+    }
+  ],
+  "noEngineReferences": false
+}

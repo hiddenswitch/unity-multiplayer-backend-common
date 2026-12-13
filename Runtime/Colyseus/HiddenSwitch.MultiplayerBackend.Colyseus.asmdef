@@ -1,0 +1,25 @@
+{
+  "name": "HiddenSwitch.MultiplayerBackend.Colyseus",
+  "rootNamespace": "HiddenSwitch.MultiplayerBackend.Colyseus",
+  "references": [
+    "HiddenSwitch.MultiplayerBackend.Core",
+    "ColyseusSDK"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "HIDDENSWITCH_COLYSEUS"
+  ],
+  "versionDefines": [
+    {
+      "name": "io.colyseus.sdk",
+      "expression": "0.17.0",
+      "define": "HIDDENSWITCH_COLYSEUS"
+    }
+  ],
+  "noEngineReferences": false
+}
